@@ -1,8 +1,10 @@
 # 阶段1获批补量路径与查询启用
 
+> 历史方案路径及指纹对应 [原始快照与版本索引](../plans/README.md#原始方案与历史校验)。
+
 ## 目标与依据
 
-最新版原件 docs/plans/2026-10-21-agent-memory-interview-plan-v2.md；负责人本轮及后续八列格式消息。仅阶段1，EX/RT数据与评测框架，不实施阶段2。
+最新版原件 docs/plans/2026-10-21-agent-memory-engineering-plan-v2.md；负责人本轮及后续八列格式消息。仅阶段1，EX/RT数据与评测框架，不实施阶段2。
 
 ## 设计与实现
 

@@ -1,12 +1,14 @@
 # agent-memory 阶段1：获批补量路径与查询版本启用
 
+> 历史方案路径及指纹对应 [原始快照与版本索引](../../plans/README.md#原始方案与历史校验)。
+
 🤖 由 Codex 生成 · 2026-10-21 · agent-memory@7c112c4 · 未提交源码修改：False
 
 **阶段1仍未验收，不进入阶段2。** 本报告由 scripts/report-approved-followup.py 生成；审核数据仅服务器本地和负责人私聊，仓库不含对话本体。
 
 ## 新版方案与差异
 
-已完整重读最新版原件并另存 `docs/plans/2026-10-21-agent-memory-interview-plan-v2.md`，保留 @sh6_apple 原署名。新文件 SHA256 `da1126e8e77b5b91835cfc6b9849dd4915e1bdaba7524c7774c8fd09312c58e9`；旧文件保留，SHA256 `a199f472d908a603df158e2452ce8b58ef36210e8ff9a308273327e41b5d299d`；逐行差异见 plan-diff.patch。
+已完整重读最新版原件并另存 `docs/plans/2026-10-21-agent-memory-engineering-plan-v2.md`，保留 @sh6_apple 原署名。新文件 SHA256 `da1126e8e77b5b91835cfc6b9849dd4915e1bdaba7524c7774c8fd09312c58e9`；旧文件保留，SHA256 `a199f472d908a603df158e2452ce8b58ef36210e8ff9a308273327e41b5d299d`；逐行差异见 plan-diff.patch。
 
 新增：真实中文金标过关下限 700、目标 1500；明确独立盲抽 72 且最多错误 3；困难查询替换获批；裁判至少 1 个合格备选。
 

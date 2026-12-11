@@ -1,7 +1,9 @@
 # 阶段1：评测框架与数据
 
+> 历史方案路径及指纹对应 [原始快照与版本索引](../plans/README.md#原始方案与历史校验)。
+
 日期：2026-10-19（北京时间）。执行：Codex。开发模型具体版本未核实。
-原方案：[agent-memory面试级完善方案](../agent-memory面试级完善方案.md)；本目录只说明阶段1实现，不改变原目标与阈值。
+原方案：[agent-memory工程完善方案](../engineering-plan.md)；本目录只说明阶段1实现，不改变原目标与阈值。
 
 ## 这次代码负责什么
 
@@ -149,7 +151,7 @@ with-ark uv run python scripts/with-phase1-runtime.py COMMAND [ARGS ...]
 
 ## 当前：阶段1第三轮（2026-10-21）
 
-当前执行口径为 [最新版方案](../plans/2026-10-21-agent-memory-interview-plan-v2.md)、phase1-round3-policy-v4.json 与 [负责人回填及困难集交接](../reports/phase1-round3-approved-followup-2026-10-21/delivery.md)。旧第三轮工作流和 v1 保留为历史。裁判按每张表的答题/实际标注厂商排除，凭预检和实际调用成功选择，不查余额、不等截图；完整主备均需人工校准，切换整表重判。公开中文和合成分别有池，未凑足合格备选时如实报告。
+当前执行口径为 [最新版方案](../plans/2026-10-21-agent-memory-engineering-plan-v2.md)、phase1-round3-policy-v4.json 与 [负责人回填及困难集交接](../reports/phase1-round3-approved-followup-2026-10-21/delivery.md)。旧第三轮工作流和 v1 保留为历史。裁判按每张表的答题/实际标注厂商排除，凭预检和实际调用成功选择，不查余额、不等截图；完整主备均需人工校准，切换整表重判。公开中文和合成分别有池，未凑足合格备选时如实报告。
 
 DuLeMon 原生审核只对负责人真正核对行计算冻结参照一致率，其余人工栏留空；不得使用旧 Agent 标签。ECD 审核表保持，其余旧审核暂缓。中文查询按源会话继承切分，真人对话衍生、作者模型生成基准、合成时间线分开统计，合成批次只作流程验证。原文仅服务器和负责人私有包，不发群或 Git。标注模型更换仍须负责人确认并整批重标。
 

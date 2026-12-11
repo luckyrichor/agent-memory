@@ -22,7 +22,7 @@ tx常驻空库先备份再0003→0006，vector(1024)、记忆/版本仍0/0，无
 
 最后更新：2026-10-02（北京时间）
 
-本仓库已经发生的进展、验证结果、失败与返工。汇总看板在 `workplan-docs/进度总览.md`，排期在 `workplan-docs/总节奏表.md`，设计取舍在 `docs/design-decisions.md`。
+本仓库已经发生的进展、验证结果、失败与返工。设计取舍在 `docs/design-decisions.md`。
 
 按时间倒序，最新的写在最上面。
 
@@ -163,9 +163,9 @@ M5：真实数据库、固定M7响应与同一应用身份下，对No Memory / N
 
 来源 870afeb + 本轮修改；实现API/SDK和独立预算构建器，212测试、ruff、strict mypy67文件、foundation8/8通过。完整JSON包装计预算、UTF8保守单位、版本引用、按价值裁剪、跨租户/workspace/删除隔离均有测试。初次全量211通过/1失败为SDK路由覆盖漏调用，补测试后全量通过；边界见context-builder.md。
 
-## 2026-10-19 面试级完善方案阶段0（Codex）
+## 2026-10-19 工程完善方案阶段0（Codex）
 
-用户原件80744字节原样入docs/agent-memory面试级完善方案.md，保留@sh6_apple署名；任务按§2阶段0与§13逐阶段交接执行。源码固定1e9d6f3，报告脚本在该干净提交运行，源文件/测试/迁移/锁文件散列已回查。每任务开发记录见docs/devlog/INDEX.md；报告、环境、命令、漏洞扫描原件在docs/reports/phase0-2026-10-19。
+用户原件80744字节原样入docs/engineering-plan.md，保留@sh6_apple署名；任务按§2阶段0与§13逐阶段交接执行。源码固定1e9d6f3，报告脚本在该干净提交运行，源文件/测试/迁移/锁文件散列已回查。每任务开发记录见docs/devlog/INDEX.md；报告、环境、命令、漏洞扫描原件在docs/reports/phase0-2026-10-19。
 
 修InvalidScope为422/INVALID_SCOPE；foundation逐case捕普通异常并继续，不吞取消。核实原HTTP只收tool.result，新增conversation.message的user/assistant受限summary与0008约束迁移，真实API验收幂等/scope隔离，拒绝有数据时有损downgrade。租约原用应用now，PG现以clock_timestamp筛选并拿锁后重新读wall clock；renew/succeed/fail和队列ready调度对齐DB时间；内存与domain单测仍可注入时钟。整体HTTP正文有界缓冲，检查声明长度和实际流量，补版本offset/key/workspace等边界及深嵌套早停。
 

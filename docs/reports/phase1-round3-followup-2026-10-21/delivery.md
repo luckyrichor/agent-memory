@@ -6,7 +6,7 @@
 
 ## 最新方案与旧版差异
 
-已完整读取并原样归档 [最新版方案](../../plans/2026-10-21-agent-memory-interview-plan.md)。新原件 SHA256：`a199f472d908a603df158e2452ce8b58ef36210e8ff9a308273327e41b5d299d`。与旧仓库原件共有 7 处差异块，见[逐行差异](plan-diff.patch)。
+已完整读取并原样归档 [最新版方案](../../plans/2026-10-21-agent-memory-engineering-plan.md)。新原件 SHA256：`a199f472d908a603df158e2452ce8b58ef36210e8ff9a308273327e41b5d299d`。与旧仓库原件共有 7 处差异块，见[逐行差异](plan-diff.patch)。
 
 - 运行时与答题改用新版豆包；公开中文标注改为 DeepSeek + MiMo。
 - ECD 改为暂定负样本与负责人小样人工金标准，取消其模型 κ 闸门；原生标注人工一致率不足阈值时仅使用人工确认子集。

@@ -269,7 +269,7 @@ Event 记录“发生了什么”，一旦接入不会就地覆盖；Audit 记�
 - 对 build/test 失败的确定性规则提取，以及 Event → Evidence → MemoryVersion 血缘；
 - 可观测性地基：写入/检索/提取全链路 trace、JSON 结构化日志、四个基础指标，字段白名单保证正文不外流。
 
-M7真实模型候选提炼与M5三组基线工程初验已通过，详见 [提炼与基线验收](docs/llm-extraction-and-baselines.md)。当前可配置真实LLM提炼器，临时故障重试、永久响应错误回退规则；敏感信息防护仅覆盖明确模式，生产规模质量未验收。M6 Context Builder、反馈和物理删除传播、配额/审核/压测仍未完成。全文/向量/结构化融合检索已实现，真实火山模型初验见 [docs/retrieval.md](docs/retrieval.md)。排期见 `workplan-docs/总节奏表.md`。已支持 OTLP 导出和采样、验证过 Docker collector，并提供告警/多租户 supervisor 示例；生产后端、告警、看板与常驻 API/worker 未部署。17 项评审修复及验收边界见 [修复报告](docs/review-hardening-2026-10-08.md)。
+M7真实模型候选提炼与M5三组基线工程初验已通过，详见 [提炼与基线验收](docs/llm-extraction-and-baselines.md)。当前可配置真实LLM提炼器，临时故障重试、永久响应错误回退规则；敏感信息防护仅覆盖明确模式，生产规模质量未验收。M6 Context Builder、反馈和物理删除传播、配额/审核/压测仍未完成。全文/向量/结构化融合检索已实现，真实火山模型初验见 [docs/retrieval.md](docs/retrieval.md)。已支持 OTLP 导出和采样、验证过 Docker collector，并提供告警/多租户 supervisor 示例；生产后端、告警、看板与常驻 API/worker 未部署。17 项评审修复及验收边界见 [修复报告](docs/review-hardening-2026-10-08.md)。
 
 ### 已知缺口（2026-09-22 外部评审，逐条核实属实）
 
@@ -343,9 +343,9 @@ docker compose down
 API/SDK、计数口径与验收见[Context Builder](docs/context-builder.md)。
 
 
-## 面试级完善方案：阶段0（2026-10-19）
+## 工程完善方案：阶段0（2026-10-19）
 
-[用户方案原件](docs/agent-memory面试级完善方案.md)已保存。按逐阶段验收约定，先完成InvalidScope、评测异常、对话事件、数据库租约时钟、请求资源边界和依赖扫描的修复核实；[阶段交付报告](docs/reports/phase0-2026-10-19/delivery.md)与[开发记录](docs/devlog/INDEX.md)给出命令和证据。B0仅冻结修复后源码，不表示阶段2全指标测量完成。下一阶段等待负责人确认。
+[工程完善方案](docs/engineering-plan.md)定义了交付验收范围。按逐阶段验收约定，先完成InvalidScope、评测异常、对话事件、数据库租约时钟、请求资源边界和依赖扫描的修复核实；[阶段交付报告](docs/reports/phase0-2026-10-19/delivery.md)与[开发记录](docs/devlog/INDEX.md)给出命令和证据。B0仅冻结修复后源码，不表示阶段2全指标测量完成。下一阶段等待负责人确认。
 
 新增conversation.message示例payload为`{"role":"user","summary":"公开或合成的对话消息"}`，event_type与payload必须匹配；message仍需JWT、scope和幂等字段，通过`POST /v1/events:batch`提交。tool.result保持兼容；不接受system角色。部署此API前先用管理员运行`uv run alembic upgrade head`到0008；本轮只迁移临时测试DB，未部署常驻服务。有对话数据时downgrade拒绝丢失历史，不能为回滚直接删生产记录。
 
@@ -354,7 +354,7 @@ API/SDK、计数口径与验收见[Context Builder](docs/context-builder.md)。
 
 ## 新完善方案：阶段1评测工程
 
-2026-10-19起按用户提供的方案推进，当前以[最新版原件](docs/plans/2026-10-21-agent-memory-interview-plan.md)为准，本轮只做阶段1，之后等待确认，不进入阶段2。评测命令、公开数据来源/协议、模型预检、重放账本和人工标注流程见[评测说明](docs/evals/README.md)。**阶段1尚未通过全部人工/数据闸门，不能称完整B0已测或优化已完成。** B0标签仍为阶段0修复后源码。
+2026-10-19起按用户提供的方案推进，当前以[该阶段的工程方案](docs/plans/2026-10-21-agent-memory-engineering-plan.md)为准，本轮只做阶段1，之后等待确认，不进入阶段2。评测命令、公开数据来源/协议、模型预检、重放账本和人工标注流程见[评测说明](docs/evals/README.md)。**阶段1尚未通过全部人工/数据闸门，不能称完整B0已测或优化已完成。** B0标签仍为阶段0修复后源码。
 
 阶段1当前交接：[第三轮后续报告（方案更新、按表裁判、查询集与合成泄漏审计）](docs/reports/phase1-round3-followup-2026-10-21/delivery.md)。DuLeMon原生审核仅统计负责人实际核对行；ECD表保持，其他旧审核暂缓；阶段1仍未验收。
 

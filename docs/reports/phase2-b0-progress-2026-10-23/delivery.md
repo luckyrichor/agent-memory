@@ -1,5 +1,7 @@
 # agent-memory 阶段2 B0执行交接（进行中，非验收报告）
 
+> 历史方案路径及指纹对应 [原始快照与版本索引](../../plans/README.md#原始方案与历史校验)。
+
 生成：2026-10-23T15:12:18.184369+08:00；工具源码：87a7da9f25242628281f80a79c4c4b966578a618；B0：1e9d6f3b25b58c85792344000d7e1b5a71a79737。报告生成时是否存在未提交修改：False。业务源码标签未覆盖。
 
 ## 当前状态
@@ -8,7 +10,7 @@
 
 ## 方案与数据口径
 
-完整重读：docs/plans/2026-10-22-agent-memory-interview-plan-v3.md，SHA256 `06ad7319525c6b0f4eb7333c981b094dd1ed6ec41ae2e5ea1b46009306389418`。与前轮同文件；本轮负责人约定与文件的出入：
+完整重读：docs/plans/2026-10-22-agent-memory-engineering-plan-v3.md，SHA256 `06ad7319525c6b0f4eb7333c981b094dd1ed6ec41ae2e5ea1b46009306389418`。与前轮同文件；本轮负责人约定与文件的出入：
 - B0 all metrics dev only; test deferred to final evaluation
 - Independent cross-region Linux cloud load generator replaces Mac
 - Phase1 accepted union756 and classifiable conversations828, ECD negative282; counts are global not dev counts

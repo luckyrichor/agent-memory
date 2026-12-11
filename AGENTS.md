@@ -1,5 +1,7 @@
 # AGENTS.md
 
+2026-12-11，CodeBuddy（`kimi-k3.1-pro`）起草，Codex 核对并收尾。README、工程方案和交接说明聚焦跨会话记忆与评测。方案原件和历史复跑入口见 [方案索引](docs/plans/README.md)。本轮仅改文档，已检查相对链接和差异格式，未重跑评测。飞书待同步（2026-12-11 文档更新，按此前约定暂缓写入）。
+
 <!-- PHASE1_VENV_CLEANUP_20261103_START -->
 - 2026-11-03T19:49—19:52+08:00（北京时间，date实测）用户授权清理阶段1标注/处理中间材料并删除本项目整个`.venv`，已执行并核验（实施CodeBuddy glm-5.3不回退；Codex已独立验收）。实施前核对：主机VM-0-15-ubuntu/ubuntu、HEAD `2f743d1`工作区干净、两目标真实目录无symlink逃逸（phase1内0个symlink；.venv仅4个标准内部解释器symlink，rmtree以lstat/unlink处理不跟随）、无独立挂载、无worktree（compat-1e2730c在.local根、source-B0在phase2均在目标外）。
 - 删除前先复制最终保留物到`.local/phase1-final-kept/`（28文件，表观39,422,390 B）：按`docs/evals/phase1-acceptance-current.json`与`docs/reports/phase1-blind-adoption-2026-10-23/report.json`哈希引用精确识别——private_outputs 7（最终金标并集/人工投影/provenance）、inputs 12（final来源manifest/批次登记/adopted-old-pool/accepted-base）、protected 6（reviews与temporal ecd-owner报告），另按“小文件拿不准保留”例外复制上轮保留物normalized-v1（3文件）；复制SHA与源及report引用值全部一致。不复制整个旧目录，全部中间标签/响应/语料旧版未保留。
@@ -121,7 +123,7 @@
 <!-- B0_RUN_STATE_END -->
 
 - 项目：企业级跨会话记忆服务；Python3.12/FastAPI/SQLAlchemy/PostgreSQL+pgvector。阶段1已验收，当前仅阶段2测量，不优化业务、不进阶段3；阶段1数据/切分保持冻结。
-- 最新方案原件`docs/plans/2026-10-26-agent-memory-interview-plan-v4.md`，928行已完整读；比上版新增8行权威角色调整，保留原作者。用户最新消息ID`om_x100b62c56df1b8b0ce44568e5c1acc0`覆盖此前同系列混用/方舟/DeepSeek后备规则。
+- 最新方案原件`docs/plans/2026-10-26-agent-memory-engineering-plan-v4.md`，928行已完整读；比上版新增8行权威角色调整，保留原作者。用户最新消息ID`om_x100b62c56df1b8b0ce44568e5c1acc0`覆盖此前同系列混用/方舟/DeepSeek后备规则。
 - B0业务源码标签不变，`B0@1e9d6f3`；实际加载`.local/phase2/b0/source-B0`。新的结果配置身份`B0-deepseek-v4-pro-kinfra-20261026-v1`，配置`docs/baselines/b0/config-frozen-deepseek-v1.json`，策略`docs/evals/b0-policy-v7.json`。
 - 答题/运行抽取固定同一个官网`deepseek-v4-pro`：温度0、关闭思考、5标签一致、100格式全过及原生角色实测已通过。任何其他答题/抽取型号、观察到的响应ID变化均不采纳，不再同系列拼接。
 - 方舟真实请求禁止；腾讯原生1024维`kinfra-text-embedding-0.6b`，新库从输入重算、不复用旧Ark向量。不传该服务不支持的dimensions参数，不裁向量凑维度，不自动换向量模型。向量原生106检查/100格式有效；浮点逐元素一致不是裁判5次标签一致门槛。
@@ -146,7 +148,7 @@
 
 ## 这是什么
 
-企业级 Agent 跨会话记忆系统。它同时是求职计划里**项目 ④（对应岗位 01：腾讯 AI 记忆系统研发专家）**的载体，总计划见 `luckyrichor/workplan-docs`。
+企业级 Agent 跨会话记忆系统。
 
 仓库有两部分，边界必须清楚：
 
@@ -247,7 +249,7 @@ evals/        用内存适配器跑的场景评估，不碰数据库
 
 设计依据是 `docs/superpowers/specs/2026-08-30-enterprise-agent-memory-system-design.md`，改架构前先读第 19 节阶段划分和第 20 节的 10 条验收标准。
 
-**第一梯队**（岗位 01 直接考 + 被 `agent-ops-platform` 依赖）
+**第一梯队**（核心工程能力，且被 `agent-ops-platform` 依赖）
 
 - **混合检索**：PG 全文 + pgvector 向量 + 结构化过滤三路候选，可解释融合与重排。含 **embedding worker**（M3 已有生成/落库/重建/重试管道，真实模型语义改写初验通过，生产规模质量评估未做）。
 - **Context Builder + Token 预算**：M6已实现API/SDK与可测试预算裁剪，保守UTF8计数及证据/冲突边界见docs/context-builder.md。
@@ -306,9 +308,8 @@ bash workplan-docs/scripts/run-on-tx.sh agent-memory 'docker compose up -d postg
 | 本仓库的指引、约定、边界、分工方式 | 本仓库 `AGENTS.md` |
 | 环境、机器、工具链、跨平台的坑 | `workplan-docs/环境与踩坑记录.md` |
 | 已经发生的进展、验证结果、失败与返工 | 本仓库 `docs/progress.md` |
-| 关键设计取舍及其理由（面试要讲的） | 本仓库 `docs/design-decisions.md` |
-| 排期、工时预算、里程碑 | `workplan-docs/总节奏表.md` |
-| 岗位要求本身 | `workplan-docs/岗位要求原文.md`（唯一事实来源，不要在别处改写） |
+| 关键设计取舍及其理由（供技术评审核对） | 本仓库 `docs/design-decisions.md` |
+| 项目排期与里程碑 | 本仓库 `docs/progress.md` 及相关工程文档 |
 
 写进「环境与踩坑记录」时，用 **［实测］**／**［预警］** 标注区分「已验证的事实」和「未触发的已知风险」，不要把推断写成结论。
 
@@ -334,7 +335,7 @@ M7真实LLM候选提炼与M5三组基线工程初验通过。真实模型、敏�
 
 ## 2026-10-19 用户新方案与阶段闸门
 
-用户原件docs/agent-memory面试级完善方案.md已原样保存，优先按其任务卡推进；不自行改指标、切分、阈值。每阶段交付代码、报告、命令、环境指纹与遗留，负责人确认验收才进入下一阶段（方案§13.5）。本轮阶段0只修错/核实；B0标签是修复后源码，阶段2全指标报告仍待后续。开发记录docs/devlog/每任务一份，数字引用自动生成报告，署名如实保留Codex、具体模型版本未核实；不声称用户写代码或已经独立复核。
+用户原件docs/engineering-plan.md已原样保存，优先按其任务卡推进；不自行改指标、切分、阈值。每阶段交付代码、报告、命令、环境指纹与遗留，负责人确认验收才进入下一阶段（方案§13.5）。本轮阶段0只修错/核实；B0标签是修复后源码，阶段2全指标报告仍待后续。开发记录docs/devlog/每任务一份，数字引用自动生成报告，署名如实保留Codex、具体模型版本未核实；不声称用户写代码或已经独立复核。
 
 PG租约以数据库clock_timestamp为准，拿锁后再读时间，不用应用now或事务起点now判租约；内存适配器可注入时钟仅用于测试。HTTP支持conversation.message（user/assistant + bounded summary），仍是不可信事件，scope/JWT/RLS/提取验证保持。升级需要0008迁移；有对话历史时禁止有损降级，不为过测试删除生产数据。
 
@@ -386,7 +387,7 @@ ECD 不再作为双标抽取金标、无 κ≥0.7 闸门；共同舍弃仅作人
 
 ## 2026-10-21 最新方案与第三轮后续
 
-最新版用户原件在 docs/plans/2026-10-21-agent-memory-interview-plan.md，完整保留原作者；旧 docs/agent-memory面试级完善方案.md 为历史版本，差异由报告脚本导出。当前执行配置 phase1-round3-policy-v2.json 优先于 v1 的余额截图/排序、全厂商并集排除规则。
+最新版用户原件在 docs/plans/2026-10-21-agent-memory-engineering-plan.md，完整保留原作者；旧 docs/engineering-plan.md 为历史版本，差异由报告脚本导出。当前执行配置 phase1-round3-policy-v2.json 优先于 v1 的余额截图/排序、全厂商并集排除规则。
 
 裁判按每张表的答题厂商和实际标注厂商独立排除；预检通过且实际调用成功后按明确顺序冻结主备，不查余额。每表至少两个合格备选；不足时如实列缺口，不把同厂商换渠道误称角色独立。主备均须真实人工校准方可发布正式判分，切换整表重判。公开中文标注不变；合成已授权替代组合独立保留。
 
@@ -403,7 +404,7 @@ synthetic-hard-v1 是独立程序构造集合，构造真值不是人工标签�
 
 ## 2026-10-21 获批补量与查询启用（后续最新）
 
-最新原件另存 docs/plans/2026-10-21-agent-memory-interview-plan-v2.md，旧版保留。策略v4：真实中文经抽检通过的记忆点下限700、目标1500；独立随机盲抽72，错误最多3。排除以前按旧Agent标签挑选且已人工核对的项；不能用模型补人工。审核八列与原表一致，不透明item_id、source原JSON、人工栏空白；负责人已明确格式并授权真实表直接私发。抽检通过后才增量补量；冻结标注组合失败仍须请求更换授权。
+最新原件另存 docs/plans/2026-10-21-agent-memory-engineering-plan-v2.md，旧版保留。策略v4：真实中文经抽检通过的记忆点下限700、目标1500；独立随机盲抽72，错误最多3。排除以前按旧Agent标签挑选且已人工核对的项；不能用模型补人工。审核八列与原表一致，不透明item_id、source原JSON、人工栏空白；负责人已明确格式并授权真实表直接私发。抽检通过后才增量补量；冻结标注组合失败仍须请求更换授权。
 
 新版查询启用chinese-queries-v2-hard，旧版不可覆盖，新旧不可同集比较。时间推理/知识更新/多会话单列流程验证，不进质量汇总；困难集人工抽检暂缓。裁判至少一个严格合格备选，公开表数量满足不代表校准通过；合成表不足仍报告，不放宽预检或恢复预下线模型。ECD保持、不催办；阶段1未验收。
 
@@ -432,7 +433,7 @@ synthetic-hard-v1 是独立程序构造集合，构造真值不是人工标签�
 
 ## 2026-10-22 长期记忆与时效性筛选（当前）
 
-最新原件 docs/plans/2026-10-22-agent-memory-interview-plan-v3.md（SHA256由交接脚本核对）；旧版不覆盖。阶段1只做长期记忆，短期有效期机制是以后可选项，不提前实现。真实新盲审按69 keep/3 discard核算，以收到的CSV与冻结模板为准，早先“72全部keep”消息已被负责人更正。新增69项与既有人工项按原ID去重；不能把整池称逐条人工确认。
+最新原件 docs/plans/2026-10-22-agent-memory-engineering-plan-v3.md（SHA256由交接脚本核对）；旧版不覆盖。阶段1只做长期记忆，短期有效期机制是以后可选项，不提前实现。真实新盲审按69 keep/3 discard核算，以收到的CSV与冻结模板为准，早先“72全部keep”消息已被负责人更正。新增69项与既有人工项按原ID去重；不能把整池称逐条人工确认。
 
 采纳前对原265条及人工正例对照仅新增长期/临时判断，任一方临时即提出剔除，不新增候选。筛选无自行设置的通过线；结果交负责人决定后才采用旧池筛选结果。新增量已获授权采用同样时效性标准，所有引用校验维持原样；新增池须再次独立72盲审通过才计规模。额度不足允许技术合格备选替换，受影响一侧整批重标，不混用部分标签；报告实际标注厂商对裁判排除的影响。只在本群交付，阶段1仍未验收，ECD表不动。
 
